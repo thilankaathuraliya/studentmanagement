@@ -1,0 +1,32 @@
+<p>student-list-component works!</p>
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Subjects</th>
+                    <th>Teachers</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let student of students">
+                    <td>{{student.id}}</td>
+                    <td>{{student.name}}</td>
+                     <td>
+                        <span *ngFor="let subject of student.subjects; let i = index">
+                            {{ subject.name }}<span *ngIf="i < student.subjects.length - 1">, </span>
+                        </span>
+                        </td>
+                        <td>
+                        <span *ngFor="let teacher of student.teachers; let i = index">
+                            {{ teacher.name }}<span *ngIf="i < student.teachers.length - 1">, </span>
+                        </span>
+                        </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</div>
